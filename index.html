@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Analytical Link Extraction • 3D VR Time-Travel Archive</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================
+       CYBERPUNK AURORA & 3D VR CORE STYLES
+       ============================================ */
+    :root {
+      --bg-deep: #05070e;
+      --bg-panel: #0b1020;
+      --bg-card: rgba(13, 19, 36, 0.78);
+      --neon-cyan: #00f0ff;
+      --neon-pink: #ff2a85;
+      --neon-purple: #9d4edd;
+      --neon-green: #00ff9d;
+      --neon-amber: #ffbe0b;
+      --text-main: #eef2ff;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 15% 10%, #101935 0%, #05070e 45%, #090617 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    /* Animated Aurora Background Layer */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .aurora-blob {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(110px);
+      opacity: 0.22;
+      animation: auroraFloat 18s ease-in-out infinite alternate;
+    }
+
+    .aurora-1 {
+      width: 48vw;
+      height: 48vw;
+      top: -12vw;
+      left: -10vw;
+      background: linear-gradient(135deg, #00f0ff, #9d4edd);
+    }
+
+    .aurora-2 {
+      width: 42vw;
+      height: 42vw;
+      bottom: -10vw;
+      right: -8vw;
+      background: linear-gradient(135deg, #ff2a85, #ffbe0b);
+      animation-delay: -6s;
+    }
+
+    .aurora-3 {
+      width: 34vw;
+      height: 34vw;
+      top: 40%;
+      left: 35%;
+      background: linear-gradient(135deg, #00ff9d, #00f0ff);
+      opacity: 0.12;
+      animation-delay: -11s;
+    }
+
+    @keyframes auroraFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(4vw, -3vh) scale(1.12); }
+      100% { transform: translate(-3vw, 4vh) scale(0.95); }
+    }
+
+    /* Glass Panels with Slow Neon Transitions (2s–4s) */
+    .cyber-panel {
+      background: rgba(11, 16, 32, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+      transition: border-color 2.4s ease, box-shadow 2.8s ease, transform 0.6s ease;
+    }
+
+    .cyber-panel:hover {
+      border-color: rgba(0, 240, 255, 0.45);
+      box-shadow: 0 0 28px rgba(0, 240, 255, 0.16), 0 14px 42px rgba(0, 0, 0, 0.55);
+    }
+
+    .link-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 2.2s ease, box-shadow 2.5s ease;
+    }
+
+    .link-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.25), 0 0 40px rgba(157, 78, 221, 0.15);
+    }
+
+    /* Rainbow Neon Gradient Text */
+    .rainbow-text {
+      background: linear-gradient(90deg, #00f0ff, #00ff9d, #ffbe0b, #ff2a85, #9d4edd, #00f0ff);
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: rainbowShift 8s linear infinite;
+    }
+
+    @keyframes rainbowShift {
+      0% { background-position: 0% center; }
+      100% { background-position: 300% center; }
+    }
+
+    /* Primary Neon Button */
+    .btn-neon {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.22), rgba(157, 78, 221, 0.28));
+      border: 1px solid rgba(0, 240, 255, 0.65);
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.2);
+      transition: all 0.4s ease;
+    }
+
+    .btn-neon:hover {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.38), rgba(255, 42, 133, 0.34));
+      border-color: #fff;
+      box-shadow: 0 0 28px rgba(0, 240, 255, 0.5), 0 0 48px rgba(255, 42, 133, 0.3);
+      transform: translateY(-1px);
+    }
+
+    /* 3D VR Spatial Viewport */
+    .vr-viewport {
+      perspective: 1200px;
+      background: radial-gradient(circle at center, rgba(16, 28, 61, 0.85) 0%, rgba(5, 7, 14, 0.96) 75%);
+      overflow: hidden;
+      position: relative;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .vr-viewport:active {
+      cursor: grabbing;
+    }
+
+    .vr-grid-floor {
+      position: absolute;
+      inset: -40%;
+      background-image:
+        linear-gradient(rgba(0, 240, 255, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.14) 1px, transparent 1px);
+      background-size: 46px 46px;
+      transform: rotateX(72deg) translateZ(-180px);
+      pointer-events: none;
+      opacity: 0.45;
+    }
+
+    .vr-stage {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.08s linear;
+    }
+
+    .vr-node {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 210px;
+      padding: 12px 14px;
+      margin-left: -105px;
+      margin-top: -54px;
+      background: rgba(11, 18, 38, 0.88);
+      border: 1px solid rgba(0, 240, 255, 0.55);
+      border-radius: 14px;
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.22);
+      transform-style: preserve-3d;
+      backface-visibility: visible;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .vr-node:hover {
+      border-color: #ff2a85;
+      box-shadow: 0 0 28px rgba(255, 42, 133, 0.6);
+    }
+
+    .vr-stereo-active .vr-node {
+      box-shadow: -3px 0 0 rgba(255, 42, 133, 0.65), 3px 0 0 rgba(0, 240, 255, 0.65), 0 0 24px rgba(0, 240, 255, 0.25);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #05070e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0, 240, 255, 0.35);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 240, 255, 0.65);
+    }
+
+    /* Pill active state */
+    .pill-active {
+      background: linear-gradient(135deg, #00f0ff, #9d4edd) !important;
+      color: #05070e !important;
+      font-weight: 700 !important;
+      border-color: #ffffff !important;
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.55);
+    }
+
+    /* Warning Pulse for Duplicate Modal */
+    @keyframes warnPulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(255, 42, 133, 0.45); border-color: #ff2a85; }
+      50% { box-shadow: 0 0 42px rgba(255, 190, 11, 0.75); border-color: #ffbe0b; }
+    }
+    .warn-pulse {
+      animation: warnPulse 1.6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-400/30 selection:text-cyan-100">
+  <!-- Animated Aurora Background -->
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora-blob aurora-1"></div>
+    <div class="aurora-blob aurora-2"></div>
+    <div class="aurora-blob aurora-3"></div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 space-y-5">
+
+    <!-- TOP HUD HEADER -->
+    <header class="cyber-panel rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="space-y-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            OFFLINE-FIRST PERMANENT VAULT
+          </span>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-cyan-500/15 text-cyan-200 border border-cyan-400/30">
+            Tailored for Ian Patrick Batungbacal
+          </span>
+        </div>
+        <h1 class="font-display text-xl sm:text-2xl md:text-3xl font-black tracking-wide rainbow-text">
+          DATA ANALYTICAL LINK EXTRACTION
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-300">
+          3D VR Time-Travel Archive • Auto-AI Classifier • Permanent <code class="text-cyan-300">localStorage</code> Memory
+        </p>
+      </div>
+
+      <!-- Real-Time Live Clock + Audio/VR Controls -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <div class="rounded-xl bg-slate-950/70 border border-cyan-400/30 px-4 py-2.5 text-center sm:text-right min-w-[215px]">
+          <div class="text-[10px] uppercase tracking-[0.2em] text-cyan-300/80 font-semibold">Real-Time Stamp (Live)</div>
+          <div id="liveClockTime" class="font-display text-lg sm:text-xl font-bold text-white tracking-wider">00:00:00</div>
+          <div id="liveClockDate" class="text-[11px] text-slate-300">Loading date...</div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
+          <button id="toggleVoiceBtn" onclick="toggleVoice()" class="px-3 py-2 rounded-xl text-xs font-semibold border border-cyan-400/40 bg-cyan-500/15 text-cyan-200 hover:bg-cyan-500/25 transition flex items-center justify-center gap-1.5" title="Toggle AI Voice Callouts">
+            <span>🎙️</span> <span id="voiceStatusText">AI Voice: ON</span>
+          </button>
+          <button id="toggleSfxBtn" onclick="toggleSfx()" class="px-3 py-2 rounded-xl text-xs font-semibold border border-purple-400/40 bg-purple-500/15 text-purple-200 hover:bg-purple-500/25 transition flex items-center justify-center gap-1.5" title="Toggle Sound Effects">
+            <span>🔊</span> <span id="sfxStatusText">SFX: ON</span>
+          </button>
+          <button id="toggleMusicBtn" onclick="toggleMusic()" class="px-3 py-2 rounded-xl text-xs font-semibold border border-pink-400/40 bg-pink-500/15 text-pink-200 hover:bg-pink-500/25 transition flex items-center justify-center gap-1.5" title="Toggle Ambient Cyberpunk Music">
+            <span>🎵</span> <span id="musicStatusText">Music: OFF</span>
+          </button>
+          <button id="toggleVrBtn" onclick="toggleVrMode()" class="px-3 py-2 rounded-xl text-xs font-bold border border-emerald-400/50 bg-emerald-500/15 text-emerald-200 hover:bg-emerald-500/25 transition flex items-center justify-center gap-1.5">
+            <span>🥽</span> <span id="vrBtnText">3D VR Mode</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3D VR SPATIAL VIEWPORT (TOGGLEABLE) -->
+    <section id="vrSection" class="hidden cyber-panel rounded-2xl p-3 sm:p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="font-display text-sm sm:text-base font-bold text-cyan-300 flex items-center gap-2">
+            <span>🥽</span> 3D VR HOLOGRAPHIC TIME-TRAVEL ORBIT
+          </h2>
+          <p class="text-[11px] text-slate-300">I-drag ang mouse o swipe sa screen para i-rotate ang 3D space. Naka-orbit ang bawat link card by AI platform & year.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleVrStereo()" id="vrStereoBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-pink-400/40 bg-pink-500/15 text-pink-200 hover:bg-pink-500/30 transition">
+            VR Stereo: OFF
+          </button>
+          <button onclick="resetVrCamera()" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-500/40 bg-slate-800/70 text-slate-200 hover:bg-slate-700 transition">
+            Reset View
+          </button>
+          <button onclick="toggleVrAutoOrbit()" id="vrOrbitBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-cyan-400/40 bg-cyan-500/15 text-cyan-200 hover:bg-cyan-500/30 transition">
+            Auto-Orbit: ON
+          </button>
+        </div>
+      </div>
+      <div id="vrViewport" class="vr-viewport rounded-xl border border-cyan-400/30 h-[340px] sm:h-[420px] w-full">
+        <div class="vr-grid-floor"></div>
+        <div id="vrStage" class="vr-stage"></div>
+        <div class="absolute bottom-2 left-3 text-[10px] font-mono text-cyan-300/75 pointer-events-none">
+          HUD: DRAG TO ROTATE • <span id="vrNodeCount">0</span> HOLOGRAPHIC NODES ACTIVE
+        </div>
+      </div>
+    </section>
+
+    <!-- LINK EXTRACTION CONSOLE -->
+    <section class="cyber-panel rounded-2xl p-4 sm:p-5 space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="font-display text-sm sm:text-base font-bold text-white flex items-center gap-2">
+            <span class="text-cyan-400">⚡</span> AUTO-AI LINK PASTE &amp; EXTRACTION CONSOLE
+          </h2>
+          <p class="text-xs text-slate-300">
+            Mag-paste ng <strong>single line</strong> o <strong>multiple links</strong> (ChatGPT, Gemini, Netlify, Base44, Lovable.dev, Claude, GitHub, o kahit anong website). Matic nang e-extract ng AI ang title, category, at year — <strong>no manual title typing needed!</strong>
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="pasteFromClipboard()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 border border-slate-600/50 text-slate-200 hover:border-cyan-400/60 transition">
+            📋 Paste
+          </button>
+          <button onclick="clearInput()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 border border-slate-600/50 text-slate-300 hover:border-pink-400/60 transition">
+            Clear Input
+          </button>
+        </div>
+      </div>
+
+      <textarea
+        id="linkInput"
+        rows="4"
+        placeholder="I-paste dito ang isa o maraming links (one per line o space/comma-separated)...&#10;Halimbawa:&#10;https://chatgpt.com/share/my-ai-analysis-2026&#10;https://gemini.google.com/app/time-travel-prompts&#10;https://my-dashboard.netlify.app&#10;https://base44.com/apps/data-vault&#10;https://lovable.dev/projects/cyber-archive"
+        class="w-full rounded-xl bg-slate-950/80 border border-cyan-400/30 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/25 outline-none p-3.5 text-sm text-cyan-50 placeholder-slate-500 font-mono transition"
+      ></textarea>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div id="extractFeedback" class="text-xs text-slate-300 min-h-[18px]">
+          Ready for extraction. Lahat ng published links ay permanently saved sa <code class="text-cyan-300">localStorage</code> kahit offline.
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="extractAndPublish()" class="btn-neon px-5 py-2.5 rounded-xl font-display text-xs sm:text-sm font-bold text-white tracking-wider flex items-center gap-2">
+            <span>🚀</span> EXTRACT &amp; PUBLISH LINKS
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALYTICAL DASHBOARD METRICS -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- Total Counter Card -->
+      <div class="lg:col-span-3 cyber-panel rounded-2xl p-4 flex flex-col justify-between">
+        <div>
+          <div class="text-[11px] uppercase tracking-widest text-cyan-300/85 font-semibold">Total Links Archived</div>
+          <div id="totalLinksCount" class="font-display text-4xl sm:text-5xl font-black text-white mt-1">0</div>
+          <div class="text-xs text-emerald-300 mt-1 flex items-center gap-1.5">
+            <span>∞</span> Permanent Time-Travel Memory
+          </div>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-700/60 space-y-1.5 text-[11px] text-slate-300">
+          <div class="flex justify-between">
+            <span>Storage Key:</span>
+            <code class="text-cyan-300">...link_vault_v1</code>
+          </div>
+          <div class="flex justify-between">
+            <span>Duplicates Blocked:</span>
+            <span id="dupBlockedCount" class="text-pink-300 font-bold">0</span>
+          </div>
+          <div class="flex justify-between">
+            <span>Years Covered:</span>
+            <span id="yearsCoveredCount" class="text-amber-300 font-bold">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Platform Breakdown Cards -->
+      <div class="lg:col-span-9 cyber-panel rounded-2xl p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="font-display text-xs sm:text-sm font-bold text-white tracking-wider uppercase">
+            AI Software &amp; Platform Breakdown
+          </h2>
+          <button onclick="filterByPlatform('ALL')" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-600/50 text-cyan-200 hover:border-cyan-400 transition">
+            Show All Platforms
+          </button>
+        </div>
+        <div id="platformBreakdownGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- DICTIONARY-STYLE ANALYTICAL SEARCH & A-Z / VOWEL / CONSONANT FILTER -->
+    <section class="cyber-panel rounded-2xl p-4 space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center gap-3">
+        <div class="relative flex-1">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-cyan-400">🔍</span>
+          <input
+            id="searchInput"
+            type="text"
+            oninput="handleSearchInput()"
+            placeholder="Mag-type ng letter (hal: A o Z) o keyword para sa instant dictionary analytical order..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950/80 border border-cyan-400/35 focus:border-cyan-400 outline-none text-sm text-white placeholder-slate-400"
+          />
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="filterAllLettersBtn" onclick="setAlphaMode('ALL')" class="pill-active px-3 py-2 rounded-xl text-xs border border-slate-600 bg-slate-900/70 text-slate-200 transition">
+            ALL A–Z
+          </button>
+          <button id="filterVowelsBtn" onclick="setAlphaMode('VOWELS')" class="px-3 py-2 rounded-xl text-xs font-semibold border border-emerald-400/40 bg-emerald-500/10 text-emerald-200 hover:bg-emerald-500/20 transition">
+            Vowels (A,E,I,O,U)
+          </button>
+          <button id="filterConsonantsBtn" onclick="setAlphaMode('CONSONANTS')" class="px-3 py-2 rounded-xl text-xs font-semibold border border-purple-400/40 bg-purple-500/10 text-purple-200 hover:bg-purple-500/20 transition">
+            Consonants
+          </button>
+          <select id="yearFilterSelect" onchange="renderAll()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-950 border border-amber-400/40 text-amber-200 outline-none">
+            <option value="ALL">All Years (Time-Travel)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Alphabetical A-Z Quick Pills -->
+      <div id="alphabetPills" class="flex flex-wrap gap-1.5 pt-1">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- ANALYTICAL LINK CARDS + TIME-TRAVEL HISTORY SIDEBAR -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- Cards List -->
+      <section class="lg:col-span-8 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+          <h2 class="font-display text-sm font-bold text-cyan-200 tracking-wide">
+            ANALYTICAL LINK SET (<span id="filteredCount">0</span>)
+          </h2>
+          <div class="flex items-center gap-2 text-[11px] text-slate-400">
+            <span>Sorted strictly: <strong class="text-cyan-300">A → Z Dictionary Order</strong></span>
+          </div>
+        </div>
+        <div id="linksGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- Time-Travel History & Vault Backup -->
+      <aside class="lg:col-span-4 space-y-4">
+        <!-- Vault Backup & Sample Controls -->
+        <div class="cyber-panel rounded-2xl p-4 space-y-3">
+          <h3 class="font-display text-xs sm:text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+            <span>💾</span> Eternal Vault Backup
+          </h3>
+          <p class="text-[11px] text-slate-300">
+            I-export ang iyong permanent archive bilang JSON o readable TXT report para mabuhay ito ng dekada kahit sa ibang device.
+          </p>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="exportVaultJSON()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 hover:bg-cyan-500/25 transition">
+              ⬇ Export JSON
+            </button>
+            <button onclick="exportVaultTXT()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 hover:bg-emerald-500/25 transition">
+              ⬇ Export TXT
+            </button>
+            <label class="cursor-pointer px-3 py-2 rounded-xl text-xs font-semibold bg-purple-500/15 border border-purple-400/40 text-purple-200 hover:bg-purple-500/25 transition text-center">
+              ⬆ Import JSON
+              <input type="file" accept=".json" onchange="importVaultJSON(event)" class="hidden" />
+            </label>
+            <button onclick="clearSampleLinks()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-amber-500/15 border border-amber-400/40 text-amber-200 hover:bg-amber-500/25 transition">
+              Clear Samples
+            </button>
+          </div>
+        </div>
+
+        <!-- Time-Travel History Audit Feed -->
+        <div class="cyber-panel rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-xs sm:text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+              <span>🕰️</span> Time-Travel History
+            </h3>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">Audit Log</span>
+          </div>
+          <div id="historyFeed" class="space-y-2 max-h-[380px] overflow-y-auto pr-1">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center text-[11px] text-slate-500 pb-4 pt-2">
+      Data Analytical Link Extraction • 3D VR Time-Travel Archive • Built for permanent offline memory.
+    </footer>
+  </div>
+
+  <!-- DUPLICATE WARNING MODAL -->
+  <div id="duplicateModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="warn-pulse max-w-md w-full rounded-2xl bg-[#0d111d] border-2 border-pink-500 p-6 text-center space-y-4">
+      <div class="mx-auto w-14 h-14 rounded-full bg-pink-500/20 border border-pink-400 flex items-center justify-center text-3xl">
+        ⚠️
+      </div>
+      <h3 class="font-display text-lg font-black text-pink-300 tracking-wide">
+        DUPLICATE LINK DETECTED
+      </h3>
+      <p id="duplicateModalMessage" class="text-sm text-slate-100 leading-relaxed">
+        "Sorry, you have permanently saved links from the past. It's already combined and put already in the analytical set."
+      </p>
+      <div id="duplicateUrlsList" class="text-left max-h-28 overflow-y-auto rounded-lg bg-slate-950/80 border border-pink-400/30 p-2.5 text-[11px] font-mono text-amber-200 space-y-1"></div>
+      <button onclick="closeDuplicateModal()" class="w-full py-2.5 rounded-xl font-display text-xs font-bold tracking-wider bg-gradient-to-r from-pink-600 to-purple-600 text-white hover:brightness-110 transition">
+        ACKNOWLEDGE &amp; CLOSE
+      </button>
+    </div>
+  </div>
+
+  <!-- CUSTOM CONFIRM/INFO TOAST -->
+  <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 max-w-sm rounded-xl bg-slate-950/95 border border-cyan-400/60 shadow-2xl px-4 py-3 text-xs text-cyan-100 flex items-center gap-2.5">
+    <span id="toastIcon">✨</span>
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    /* =====================================================================
+       DATA ANALYTICAL LINK EXTRACTION: 3D VR TIME-TRAVEL ARCHIVE ENGINE
+       ===================================================================== */
+
+    const STORAGE_KEY = 'data_analytical_link_vault_v1';
+
+    // AI Platform classification registry
+    const PLATFORM_RULES = [
+      { id: 'ChatGPT', color: '#00ff9d', badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/40', patterns: ['chatgpt.com', 'chat.openai.com', 'openai.com', 'chatgpt'] },
+      { id: 'Google Gemini', color: '#00f0ff', badge: 'bg-cyan-500/15 text-cyan-300 border-cyan-400/40', patterns: ['gemini.google.com', 'bard.google.com', 'aistudio.google', 'gemini'] },
+      { id: 'Netlify', color: '#2dd4bf', badge: 'bg-teal-500/15 text-teal-300 border-teal-400/40', patterns: ['netlify.app', 'netlify.com', 'netlify'] },
+      { id: 'Base44', color: '#ffbe0b', badge: 'bg-amber-500/15 text-amber-300 border-amber-400/40', patterns: ['base44.com', 'base44.app', 'base44'] },
+      { id: 'Lovable.dev', color: '#ff2a85', badge: 'bg-pink-500/15 text-pink-300 border-pink-400/40', patterns: ['lovable.dev', 'lovable.app', 'gptengineer', 'lovable'] },
+      { id: 'Claude', color: '#f97316', badge: 'bg-orange-500/15 text-orange-300 border-orange-400/40', patterns: ['claude.ai', 'anthropic.com', 'claude'] },
+      { id: 'GitHub Pages', color: '#a78bfa', badge: 'bg-violet-500/15 text-violet-300 border-violet-400/40', patterns: ['github.io', 'github.com', 'gist.github'] },
+      { id: 'Vercel', color: '#e2e8f0', badge: 'bg-slate-400/15 text-slate-200 border-slate-400/40', patterns: ['vercel.app', 'vercel.com', 'v0.dev'] },
+      { id: 'Devv AI', color: '#38bdf8', badge: 'bg-sky-500/15 text-sky-300 border-sky-400/40', patterns: ['devv.ai'] },
+      { id: 'Perplexity', color: '#22d3ee', badge: 'bg-cyan-400/15 text-cyan-200 border-cyan-300/40', patterns: ['perplexity.ai'] },
+      { id: 'Replit', color: '#fb923c', badge: 'bg-orange-400/15 text-orange-200 border-orange-300/40', patterns: ['replit.com', 'repl.co'] },
+      { id: 'Midjourney', color: '#c084fc', badge: 'bg-purple-500/15 text-purple-200 border-purple-400/40', patterns: ['midjourney.com'] }
+    ];
+
+    const VOWELS = new Set(['A', 'E', 'I', 'O', 'U']);
+
+    // App State
+    let vault = {
+      links: [],
+      history: [],
+      duplicatesBlocked: 0
+    };
+
+    let uiState = {
+      platformFilter: 'ALL',
+      alphaMode: 'ALL', // ALL | VOWELS | CONSONANTS
+      selectedLetter: null, // 'A'..'Z'
+      voiceEnabled: true,
+      sfxEnabled: true,
+      musicEnabled: false,
+      vrActive: false,
+      vrStereo: false,
+      vrAutoOrbit: true
+    };
+
+    // 3D VR Camera State
+    let vrRotX = -14;
+    let vrRotY = 0;
+    let vrDragging = false;
+    let vrLastX = 0;
+    let vrLastY = 0;
+    let vrAnimFrame = null;
+
+    // Web Audio API State
+    let audioCtx = null;
+    let musicInterval = null;
+
+    /* ============================================
+       INITIALIZATION & PERMANENT STORAGE
+       ============================================ */
+    function init() {
+      loadVault();
+      buildAlphabetPills();
+      startLiveClock();
+      setupVrControls();
+      renderAll();
+      addLogEntryIfEmpty();
+    }
+
+    function loadVault() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.links)) {
+            vault = {
+              links: parsed.links,
+              history: Array.isArray(parsed.history) ? parsed.history : [],
+              duplicatesBlocked: typeof parsed.duplicatesBlocked === 'number' ? parsed.duplicatesBlocked : 0
+            };
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn('Could not read localStorage:', e);
+      }
+
+      // First-load starter sample time-travel links
+      const nowIso = new Date().toISOString();
+      vault = {
+        duplicatesBlocked: 0,
+        links: [
+          {
+            id: 'sample-1',
+            url: 'https://chatgpt.com/share/analytical-neural-core-2026',
+            normalizedUrl: normalizeUrl('https://chatgpt.com/share/analytical-neural-core-2026'),
+            title: 'Analytical Neural Core [2026]',
+            platform: 'ChatGPT',
+            year: 2026,
+            publishedAt: '2026-03-14T09:15:00.000Z',
+            isSample: true
+          },
+          {
+            id: 'sample-2',
+            url: 'https://gemini.google.com/app/quantum-archive-matrix-2025',
+            normalizedUrl: normalizeUrl('https://gemini.google.com/app/quantum-archive-matrix-2025'),
+            title: 'Gemini Quantum Archive Matrix [2025]',
+            platform: 'Google Gemini',
+            year: 2025,
+            publishedAt: '2025-11-22T18:40:00.000Z',
+            isSample: true
+          },
+          {
+            id: 'sample-3',
+            url: 'https://ian-patrick-vault.netlify.app/2026',
+            normalizedUrl: normalizeUrl('https://ian-patrick-vault.netlify.app/2026'),
+            title: 'Ian Patrick Vault Dashboard [2026]',
+            platform: 'Netlify',
+            year: 2026,
+            publishedAt: '2026-01-08T14:22:00.000Z',
+            isSample: true
+          },
+          {
+            id: 'sample-4',
+            url: 'https://base44.com/apps/cyber-data-extractor-2026',
+            normalizedUrl: normalizeUrl('https://base44.com/apps/cyber-data-extractor-2026'),
+            title: 'Base44 Cyber Data Extractor [2026]',
+            platform: 'Base44',
+            year: 2026,
+            publishedAt: '2026-06-02T20:05:00.000Z',
+            isSample: true
+          },
+          {
+            id: 'sample-5',
+            url: 'https://lovable.dev/projects/zenith-vr-timeline-2024',
+            normalizedUrl: normalizeUrl('https://lovable.dev/projects/zenith-vr-timeline-2024'),
+            title: 'Zenith VR Timeline [2024]',
+            platform: 'Lovable.dev',
+            year: 2024,
+            publishedAt: '2024-08-19T11:30:00.000Z',
+            isSample: true
+          }
+        ],
+        history: [
+          {
+            id: 'log-init',
+            type: 'SYSTEM',
+            message: 'Time-Travel Vault initialized with 5 starter AI links (marked as Sample).',
+            timestamp: nowIso
+          }
+        ]
+      };
+      saveVault();
+    }
+
+    function saveVault() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(vault));
+      } catch (e) {
+        console.error('Failed to save vault:', e);
+        showToast('Warning: Could not persist to localStorage.', '⚠️');
+      }
+    }
+
+    function addLogEntryIfEmpty() {
+      if (!vault.history || vault.history.length === 0) {
+        vault.history = [{
+          id: 'log-' + Date.now(),
+          type: 'SYSTEM',
+          message: 'Archive online and ready for permanent extraction.',
+          timestamp: new Date().toISOString()
+        }];
+        saveVault();
+      }
+    }
+
+    /* ============================================
+       REAL-TIME LIVE CLOCK
+       ============================================ */
+    function startLiveClock() {
+      const timeEl = document.getElementById('liveClockTime');
+      const dateEl = document.getElementById('liveClockDate');
+
+      function update() {
+        const now = new Date();
+        timeEl.textContent = now.toLocaleTimeString('en-PH', {
+          hour12: true,
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        });
+        dateEl.textContent = now.toLocaleDateString('en-PH', {
+          weekday: 'short',
+          year: 'numeric',
+          month: 'short',
+          day: '2-digit'
+        });
+      }
+      update();
+      setInterval(update, 1000);
+    }
+
+    /* ============================================
+       URL NORMALIZATION & AUTO-AI EXTRACTION
+       ============================================ */
+    function normalizeUrl(raw) {
+      let clean = raw.trim().replace(/[.,;)\]]+$/g, '');
+      if (!/^https?:\/\//i.test(clean)) {
+        clean = 'https://' + clean;
+      }
+      try {
+        const u = new URL(clean);
+        const host = u.hostname.toLowerCase().replace(/^www\./, '');
+        const path = u.pathname.replace(/\/+$/, '').toLowerCase();
+        const search = u.search.toLowerCase();
+        return `${host}${path}${search}`;
+      } catch {
+        return clean.toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/\/+$/, '');
+      }
+    }
+
+    function detectPlatform(urlStr) {
+      const lower = urlStr.toLowerCase();
+      for (const rule of PLATFORM_RULES) {
+        if (rule.patterns.some((p) => lower.includes(p))) {
+          return rule.id;
+        }
+      }
+      return 'Custom Web';
+    }
+
+    function getPlatformStyle(platformId) {
+      const found = PLATFORM_RULES.find((r) => r.id === platformId);
+      if (found) return found;
+      return { id: 'Custom Web', color: '#94a3b8', badge: 'bg-slate-500/15 text-slate-200 border-slate-400/40' };
+    }
+
+    function detectYearFromUrlOrNow(urlStr) {
+      const match = urlStr.match(/\b(19\d{2}|20\d{2}|21\d{2})\b/);
+      if (match) return parseInt(match[1], 10);
+      return new Date().getFullYear();
+    }
+
+    function extractSmartTitle(rawUrl, platform, year) {
+      let safeUrl = rawUrl.trim();
+      if (!/^https?:\/\//i.test(safeUrl)) safeUrl = 'https://' + safeUrl;
+      let label = '';
+      try {
+        const u = new URL(safeUrl);
+        const parts = u.pathname.split('/').filter((seg) => seg && !['app', 'share', 'projects', 'apps', 'c', 'p'].includes(seg.toLowerCase()));
+        if (parts.length > 0) {
+          label = parts[parts.length - 1];
+        } else {
+          label = u.hostname.replace(/^www\./i, '').split('.')[0];
+        }
+      } catch {
+        label = rawUrl.replace(/^https?:\/\//i, '').split('/')[0];
+      }
+
+      // Convert slugs into clean Title Case
+      label = decodeURIComponent(label)
+        .replace(/[-_+.]+/g, ' ')
+        .replace(/\b(19\d{2}|20\d{2}|21\d{2})\b/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      if (!label || label.length < 2) {
+        label = `${platform} Link`;
+      } else {
+        label = label
+          .split(' ')
+          .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+          .join(' ');
+      }
+
+      return `${label} [${year}]`;
+    }
+
+    function parseUrlsFromInput(text) {
+      // Extract URLs or domain-like tokens from single/multi-line text
+      const tokens = text
+        .split(/[\n\r,\s]+/)
+        .map((t) => t.trim())
+        .filter((t) => t.length > 3 && t.includes('.'));
+      return [...new Set(tokens)];
+    }
+
+    function extractAndPublish() {
+      const inputEl = document.getElementById('linkInput');
+      const feedbackEl = document.getElementById('extractFeedback');
+      const rawText = inputEl.value.trim();
+
+      if (!rawText) {
+        playSfx('error');
+        showToast('Mag-paste muna ng link sa console!', 'ℹ️');
+        return;
+      }
+
+      const candidates = parseUrlsFromInput(rawText);
+      if (candidates.length === 0) {
+        playSfx('error');
+        feedbackEl.innerHTML = `<span class="text-pink-300">Walang valid URL na nakita. Siguraduhing may domain (hal. https://chatgpt.com/...).</span>`;
+        return;
+      }
+
+      playSfx('scan');
+
+      const added = [];
+      const duplicates = [];
+      const existingSet = new Set(vault.links.map((l) => l.normalizedUrl));
+
+      for (const raw of candidates) {
+        let finalUrl = raw.replace(/[.,;)\]]+$/g, '');
+        if (!/^https?:\/\//i.test(finalUrl)) finalUrl = 'https://' + finalUrl;
+        const norm = normalizeUrl(finalUrl);
+
+        if (existingSet.has(norm)) {
+          duplicates.push(finalUrl);
+          continue;
+        }
+
+        const platform = detectPlatform(finalUrl);
+        const year = detectYearFromUrlOrNow(finalUrl);
+        const title = extractSmartTitle(finalUrl, platform, year);
+
+        const record = {
+          id: 'lnk-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+          url: finalUrl,
+          normalizedUrl: norm,
+          title,
+          platform,
+          year,
+          publishedAt: new Date().toISOString(),
+          isSample: false
+        };
+
+        vault.links.push(record);
+        existingSet.add(norm);
+        added.push(record);
+      }
+
+      if (added.length > 0) {
+        const summary = added.map((a) => `${a.platform}`).filter((v, i, arr) => arr.indexOf(v) === i).join(', ');
+        vault.history.unshift({
+          id: 'log-' + Date.now(),
+          type: 'PUBLISH',
+          message: `Published ${added.length} new link(s) [${summary}] permanently into the analytical set.`,
+          timestamp: new Date().toISOString()
+        });
+        inputEl.value = '';
+        playSfx('publish');
+        showToast(`${added.length} link(s) extracted & permanently saved!`, '🚀');
+        speak(`Extraction complete. ${added.length} new link${added.length > 1 ? 's' : ''} permanently saved into the analytical set.`);
+      }
+
+      if (duplicates.length > 0) {
+        vault.duplicatesBlocked += duplicates.length;
+        vault.history.unshift({
+          id: 'log-dup-' + Date.now(),
+          type: 'DUPLICATE',
+          message: `Blocked ${duplicates.length} duplicate link(s) already preserved from the past.`,
+          timestamp: new Date().toISOString()
+        });
+        playSfx('duplicate');
+        openDuplicateModal(duplicates);
+        speak("Sorry, you have permanently saved links from the past. It's already combined and put already in the analytical set.");
+      }
+
+      saveVault();
+      renderAll();
+
+      feedbackEl.innerHTML = `<span class="text-emerald-300">Done! Added: <strong>${added.length}</strong> • Duplicates blocked: <strong class="text-pink-300">${duplicates.length}</strong>.</span>`;
+    }
+
+    /* ============================================
+       UI RENDERING
+       ============================================ */
+    function renderAll() {
+      renderMetrics();
+      renderYearFilterOptions();
+      const filtered = getFilteredSortedLinks();
+      renderLinksGrid(filtered);
+      renderHistory();
+      if (uiState.vrActive) {
+        renderVrNodes(filtered);
+      }
+    }
+
+    function renderMetrics() {
+      const total = vault.links.length;
+      document.getElementById('totalLinksCount').textContent = total;
+      document.getElementById('dupBlockedCount').textContent = vault.duplicatesBlocked || 0;
+
+      const uniqueYears = [...new Set(vault.links.map((l) => l.year))];
+      document.getElementById('yearsCoveredCount').textContent = uniqueYears.length;
+
+      // Count per platform
+      const counts = {};
+      for (const link of vault.links) {
+        counts[link.platform] = (counts[link.platform] || 0) + 1;
+      }
+
+      // Show key platforms + any discovered
+      const baseList = ['ChatGPT', 'Google Gemini', 'Netlify', 'Base44', 'Lovable.dev', 'Claude', 'GitHub Pages', 'Custom Web'];
+      const allPlatforms = [...new Set([...baseList, ...Object.keys(counts)])];
+
+      const grid = document.getElementById('platformBreakdownGrid');
+      grid.innerHTML = allPlatforms
+        .filter((p) => baseList.includes(p) || (counts[p] || 0) > 0)
+        .map((platform) => {
+          const count = counts[platform] || 0;
+          const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+          const style = getPlatformStyle(platform);
+          const active = uiState.platformFilter === platform ? 'ring-2 ring-cyan-400 bg-cyan-500/10' : '';
+          return `
+            <button onclick="filterByPlatform('${platform}')" class="text-left rounded-xl p-3 bg-slate-950/75 border border-slate-700/60 hover:border-cyan-400/50 transition ${active}">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[11px] font-semibold text-slate-200 truncate">${platform}</span>
+                <span class="text-xs font-display font-bold" style="color:${style.color}">${count}</span>
+              </div>
+              <div class="mt-2 h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-700" style="width:${pct}%; background:${style.color};"></div>
+              </div>
+              <div class="mt-1 text-[10px] text-slate-400">${pct}% of archive</div>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function renderYearFilterOptions() {
+      const sel = document.getElementById('yearFilterSelect');
+      const currentVal = sel.value || 'ALL';
+      const years = [...new Set(vault.links.map((l) => l.year))].sort((a, b) => b - a);
+      sel.innerHTML = `<option value="ALL">All Years (${years.length})</option>` +
+        years.map((y) => `<option value="${y}">${y} Archive</option>`).join('');
+      if (years.map(String).includes(currentVal)) {
+        sel.value = currentVal;
+      } else {
+        sel.value = 'ALL';
+      }
+    }
+
+    function getFilteredSortedLinks() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const yearFilter = document.getElementById('yearFilterSelect').value;
+
+      let list = [...vault.links];
+
+      // Platform filter
+      if (uiState.platformFilter !== 'ALL') {
+        list = list.filter((l) => l.platform === uiState.platformFilter);
+      }
+
+      // Year filter
+      if (yearFilter !== 'ALL') {
+        list = list.filter((l) => String(l.year) === String(yearFilter));
+      }
+
+      // Alphabetical Vowel / Consonant / Single-letter filter
+      if (uiState.selectedLetter) {
+        list = list.filter((l) => l.title.toUpperCase().startsWith(uiState.selectedLetter));
+      } else if (uiState.alphaMode === 'VOWELS') {
+        list = list.filter((l) => VOWELS.has(l.title.charAt(0).toUpperCase()));
+      } else if (uiState.alphaMode === 'CONSONANTS') {
+        list = list.filter((l) => {
+          const ch = l.title.charAt(0).toUpperCase();
+          return ch >= 'A' && ch <= 'Z' && !VOWELS.has(ch);
+        });
+      }
+
+      // Instant dictionary search
+      if (query.length > 0) {
+        if (query.length === 1 && query >= 'a' && query <= 'z') {
+          list = list.filter((l) => l.title.toLowerCase().startsWith(query));
+        } else {
+          list = list.filter((l) =>
+            l.title.toLowerCase().includes(query) ||
+            l.url.toLowerCase().includes(query) ||
+            l.platform.toLowerCase().includes(query) ||
+            String(l.year).includes(query)
+          );
+        }
+      }
+
+      // Strict A -> Z analytical dictionary order
+      list.sort((a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base' }));
+      return list;
+    }
+
+    function renderLinksGrid(links) {
+      document.getElementById('filteredCount').textContent = links.length;
+      const grid = document.getElementById('linksGrid');
+
+      if (links.length === 0) {
+        grid.innerHTML = `
+          <div class="sm:col-span-2 cyber-panel rounded-2xl p-8 text-center space-y-2">
+            <div class="text-3xl">🛰️</div>
+            <div class="font-display text-sm text-cyan-200">No Matching Links in Current Filter</div>
+            <p class="text-xs text-slate-400">I-reset ang A–Z filter o mag-publish ng bagong link sa console.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = links.map((item) => {
+        const style = getPlatformStyle(item.platform);
+        const dt = new Date(item.publishedAt);
+        const stamp = dt.toLocaleString('en-PH', {
+          year: 'numeric',
+          month: 'short',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+
+        return `
+          <article class="link-card rounded-2xl p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${style.badge}">
+                  ${item.platform}
+                </span>
+                <div class="flex items-center gap-1.5">
+                  ${item.isSample ? `<span class="px-1.5 py-0.5 rounded text-[9px] bg-amber-500/20 text-amber-300 border border-amber-400/30">SAMPLE</span>` : ''}
+                  <span class="text-[10px] font-mono text-amber-300 font-semibold">${item.year}</span>
+                </div>
+              </div>
+              <h3 class="text-sm font-bold text-white leading-snug break-words">${escapeHtml(item.title)}</h3>
+              <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="block text-[11px] font-mono text-cyan-300/90 hover:text-cyan-200 truncate underline decoration-cyan-500/40">
+                ${escapeHtml(item.url)}
+              </a>
+            </div>
+            <div class="pt-2.5 border-t border-slate-700/50 flex items-center justify-between gap-2 text-[10px] text-slate-400">
+              <span>🕒 ${stamp}</span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="copyLinkUrl('${escapeHtml(item.url)}')" class="px-2 py-1 rounded bg-slate-800/80 hover:bg-cyan-500/20 text-cyan-200 transition" title="Copy URL">
+                  Copy
+                </button>
+                <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded bg-cyan-500/20 hover:bg-cyan-500/35 text-cyan-100 font-semibold transition">
+                  Open ↗
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderHistory() {
+      const feed = document.getElementById('historyFeed');
+      if (!vault.history || vault.history.length === 0) {
+        feed.innerHTML = `<div class="text-xs text-slate-400">No history events yet.</div>`;
+        return;
+      }
+
+      feed.innerHTML = vault.history.slice(0, 30).map((ev) => {
+        const dt = new Date(ev.timestamp);
+        const timeStr = dt.toLocaleTimeString('en-PH', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        const dateStr = dt.toLocaleDateString('en-PH', { month: 'short', day: '2-digit', year: 'numeric' });
+        let borderClass = 'border-cyan-500/30 bg-cyan-500/5';
+        let tagClass = 'text-cyan-300';
+        if (ev.type === 'DUPLICATE') {
+          borderClass = 'border-pink-500/40 bg-pink-500/10';
+          tagClass = 'text-pink-300';
+        } else if (ev.type === 'PUBLISH') {
+          borderClass = 'border-emerald-500/40 bg-emerald-500/10';
+          tagClass = 'text-emerald-300';
+        }
+
+        return `
+          <div class="rounded-xl border ${borderClass} p-2.5 text-[11px] space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-display text-[10px] font-bold ${tagClass}">${ev.type}</span>
+              <span class="text-[9px] text-slate-400 font-mono">${dateStr} • ${timeStr}</span>
+            </div>
+            <p class="text-slate-200 leading-snug">${escapeHtml(ev.message)}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ============================================
+       DICTIONARY A-Z / VOWEL / CONSONANT CONTROLS
+       ============================================ */
+    function buildAlphabetPills() {
+      const container = document.getElementById('alphabetPills');
+      const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+      container.innerHTML = letters.map((ch) => `
+        <button id="alpha-pill-${ch}" onclick="toggleLetterFilter('${ch}')" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-[11px] font-display font-bold border border-slate-700/80 bg-slate-950/70 text-slate-300 hover:border-cyan-400 hover:text-white transition">
+          ${ch}
+        </button>
+      `).join('');
+    }
+
+    function updateAlphaPillHighlights() {
+      document.getElementById('filterAllLettersBtn').classList.toggle('pill-active', uiState.alphaMode === 'ALL' && !uiState.selectedLetter);
+      document.getElementById('filterVowelsBtn').classList.toggle('pill-active', uiState.alphaMode === 'VOWELS' && !uiState.selectedLetter);
+      document.getElementById('filterConsonantsBtn').classList.toggle('pill-active', uiState.alphaMode === 'CONSONANTS' && !uiState.selectedLetter);
+
+      'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach((ch) => {
+        const btn = document.getElementById(`alpha-pill-${ch}`);
+        if (btn) btn.classList.toggle('pill-active', uiState.selectedLetter === ch);
+      });
+    }
+
+    function setAlphaMode(mode) {
+      uiState.alphaMode = mode;
+      uiState.selectedLetter = null;
+      playSfx('click');
+      updateAlphaPillHighlights();
+      renderAll();
+    }
+
+    function toggleLetterFilter(letter) {
+      uiState.selectedLetter = uiState.selectedLetter === letter ? null : letter;
+      if (uiState.selectedLetter) {
+        uiState.alphaMode = 'ALL';
+      }
+      playSfx('click');
+      updateAlphaPillHighlights();
+      renderAll();
+    }
+
+    function handleSearchInput() {
+      renderAll();
+    }
+
+    function filterByPlatform(platform) {
+      uiState.platformFilter = uiState.platformFilter === platform ? 'ALL' : platform;
+      playSfx('click');
+      renderAll();
+    }
+
+    /* ============================================
+       3D VR SPATIAL VIEWPORT ENGINE
+       ============================================ */
+    function toggleVrMode() {
+      uiState.vrActive = !uiState.vrActive;
+      const sec = document.getElementById('vrSection');
+      const btnText = document.getElementById('vrBtnText');
+      sec.classList.toggle('hidden', !uiState.vrActive);
+      btnText.textContent = uiState.vrActive ? 'Exit 3D VR' : '3D VR Mode';
+
+      if (uiState.vrActive) {
+        playSfx('vr');
+        speak('Entering 3D VR holographic time travel archive.');
+        renderVrNodes(getFilteredSortedLinks());
+        startVrLoop();
+      } else {
+        playSfx('click');
+        stopVrLoop();
+      }
+    }
+
+    function toggleVrStereo() {
+      uiState.vrStereo = !uiState.vrStereo;
+      document.getElementById('vrViewport').classList.toggle('vr-stereo-active', uiState.vrStereo);
+      document.getElementById('vrStereoBtn').textContent = `VR Stereo: ${uiState.vrStereo ? 'ON' : 'OFF'}`;
+      playSfx('click');
+    }
+
+    function toggleVrAutoOrbit() {
+      uiState.vrAutoOrbit = !uiState.vrAutoOrbit;
+      document.getElementById('vrOrbitBtn').textContent = `Auto-Orbit: ${uiState.vrAutoOrbit ? 'ON' : 'OFF'}`;
+      playSfx('click');
+    }
+
+    function resetVrCamera() {
+      vrRotX = -14;
+      vrRotY = 0;
+      applyVrTransform();
+      playSfx('click');
+    }
+
+    function renderVrNodes(links) {
+      const stage = document.getElementById('vrStage');
+      document.getElementById('vrNodeCount').textContent = links.length;
+      if (links.length === 0) {
+        stage.innerHTML = '';
+        return;
+      }
+
+      const radius = Math.min(340, Math.max(200, links.length * 26));
+      stage.innerHTML = links.map((item, idx) => {
+        const angle = (idx / links.length) * 360;
+        const yOffset = ((idx % 3) - 1) * 58;
+        const style = getPlatformStyle(item.platform);
+        return `
+          <div class="vr-node" style="transform: rotateY(${angle}deg) translateZ(${radius}px) translateY(${yOffset}px); border-color: ${style.color};">
+            <div class="flex items-center justify-between text-[9px] font-bold mb-1">
+              <span style="color:${style.color}">${item.platform}</span>
+              <span class="text-amber-300 font-mono">${item.year}</span>
+            </div>
+            <div class="text-[11px] font-bold text-white leading-tight line-clamp-2">${escapeHtml(item.title)}</div>
+            <div class="text-[9px] font-mono text-cyan-300/80 truncate mt-1">${escapeHtml(item.url)}</div>
+          </div>
+        `;
+      }).join('');
+      applyVrTransform();
+    }
+
+    function applyVrTransform() {
+      const stage = document.getElementById('vrStage');
+      stage.style.transform = `rotateX(${vrRotX}deg) rotateY(${vrRotY}deg)`;
+    }
+
+    function startVrLoop() {
+      if (vrAnimFrame) cancelAnimationFrame(vrAnimFrame);
+      function loop() {
+        if (uiState.vrActive && uiState.vrAutoOrbit && !vrDragging) {
+          vrRotY = (vrRotY + 0.18) % 360;
+          applyVrTransform();
+        }
+        vrAnimFrame = requestAnimationFrame(loop);
+      }
+      vrAnimFrame = requestAnimationFrame(loop);
+    }
+
+    function stopVrLoop() {
+      if (vrAnimFrame) {
+        cancelAnimationFrame(vrAnimFrame);
+        vrAnimFrame = null;
+      }
+    }
+
+    function setupVrControls() {
+      const vp = document.getElementById('vrViewport');
+      vp.addEventListener('mousedown', (e) => {
+        vrDragging = true;
+        vrLastX = e.clientX;
+        vrLastY = e.clientY;
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!vrDragging) return;
+        const dx = e.clientX - vrLastX;
+        const dy = e.clientY - vrLastY;
+        vrRotY += dx * 0.35;
+        vrRotX = Math.max(-55, Math.min(35, vrRotX - dy * 0.28));
+        vrLastX = e.clientX;
+        vrLastY = e.clientY;
+        applyVrTransform();
+      });
+      window.addEventListener('mouseup', () => { vrDragging = false; });
+
+      // Touch support for mobile VR
+      vp.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          vrDragging = true;
+          vrLastX = e.touches[0].clientX;
+          vrLastY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (!vrDragging || e.touches.length !== 1) return;
+        const dx = e.touches[0].clientX - vrLastX;
+        const dy = e.touches[0].clientY - vrLastY;
+        vrRotY += dx * 0.4;
+        vrRotX = Math.max(-55, Math.min(35, vrRotX - dy * 0.3));
+        vrLastX = e.touches[0].clientX;
+        vrLastY = e.touches[0].clientY;
+        applyVrTransform();
+      }, { passive: true });
+      window.addEventListener('touchend', () => { vrDragging = false; });
+    }
+
+    /* ============================================
+       AUDIO ENGINE: AI VOICE + SFX + AMBIENT MUSIC
+       ============================================ */
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playSfx(type) {
+      if (!uiState.sfxEnabled) return;
+      ensureAudioCtx();
+      if (!audioCtx) return;
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      if (type === 'click') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(640, now);
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.06);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+        osc.start(now);
+        osc.stop(now + 0.07);
+      } else if (type === 'scan') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(320, now);
+        osc.frequency.linearRampToValueAtTime(980, now + 0.16);
+        gain.gain.setValueAtTime(0.07, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        osc.start(now);
+        osc.stop(now + 0.18);
+      } else if (type === 'publish') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.08);
+        osc.frequency.setValueAtTime(1046.5, now + 0.16);
+        gain.gain.setValueAtTime(0.09, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+        osc.start(now);
+        osc.stop(now + 0.36);
+      } else if (type === 'duplicate' || type === 'error') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(190, now);
+        osc.frequency.linearRampToValueAtTime(135, now + 0.25);
+        gain.gain.setValueAtTime(0.09, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.start(now);
+        osc.stop(now + 0.28);
+      } else if (type === 'vr') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.exponentialRampToValueAtTime(660, now + 0.28);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+        osc.start(now);
+        osc.stop(now + 0.32);
+      }
+    }
+
+    function toggleVoice() {
+      uiState.voiceEnabled = !uiState.voiceEnabled;
+      document.getElementById('voiceStatusText').textContent = `AI Voice: ${uiState.voiceEnabled ? 'ON' : 'OFF'}`;
+      playSfx('click');
+      if (uiState.voiceEnabled) speak('AI voice online.');
+    }
+
+    function toggleSfx() {
+      uiState.sfxEnabled = !uiState.sfxEnabled;
+      document.getElementById('sfxStatusText').textContent = `SFX: ${uiState.sfxEnabled ? 'ON' : 'OFF'}`;
+      if (uiState.sfxEnabled) playSfx('click');
+    }
+
+    function toggleMusic() {
+      uiState.musicEnabled = !uiState.musicEnabled;
+      document.getElementById('musicStatusText').textContent = `Music: ${uiState.musicEnabled ? 'ON' : 'OFF'}`;
+      if (uiState.musicEnabled) {
+        startAmbientMusic();
+      } else {
+        stopAmbientMusic();
+      }
+    }
+
+    function startAmbientMusic() {
+      ensureAudioCtx();
+      if (!audioCtx) return;
+      stopAmbientMusic();
+      const notes = [110, 130.81, 164.81, 196.0, 220.0, 164.81];
+      let step = 0;
+      musicInterval = setInterval(() => {
+        if (!uiState.musicEnabled || !audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(notes[step % notes.length], now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.025, now + 0.25);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 1.4);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 1.45);
+        step++;
+      }, 950);
+    }
+
+    function stopAmbientMusic() {
+      if (musicInterval) {
+        clearInterval(musicInterval);
+        musicInterval = null;
+      }
+    }
+
+    function speak(text) {
+      if (!uiState.voiceEnabled || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.rate = 1.0;
+        u.pitch = 0.96;
+        u.volume = 0.9;
+        window.speechSynthesis.speak(u);
+      } catch (e) {
+        console.warn('Speech synthesis error:', e);
+      }
+    }
+
+    /* ============================================
+       EXPORT / IMPORT / UTILITY HELPERS
+       ============================================ */
+    function exportVaultJSON() {
+      const blob = new Blob([JSON.stringify(vault, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `data-analytical-link-vault-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      playSfx('publish');
+      showToast('JSON Vault Backup downloaded!', '💾');
+    }
+
+    function exportVaultTXT() {
+      const lines = [
+        'DATA ANALYTICAL LINK EXTRACTION — PERMANENT TIME-TRAVEL ARCHIVE',
+        `Exported: ${new Date().toLocaleString()}`,
+        `Total Links: ${vault.links.length}`,
+        '================================================================',
+        ''
+      ];
+      const sorted = [...vault.links].sort((a, b) => a.title.localeCompare(b.title));
+      sorted.forEach((l, i) => {
+        lines.push(`${i + 1}. ${l.title} | Platform: ${l.platform} | Year: ${l.year}`);
+        lines.push(`   URL: ${l.url}`);
+        lines.push(`   Published: ${new Date(l.publishedAt).toLocaleString()}`);
+        lines.push('');
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `data-analytical-link-archive-${new Date().toISOString().slice(0, 10)}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      playSfx('publish');
+      showToast('TXT Archive Report downloaded!', '📄');
+    }
+
+    function importVaultJSON(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed.links)) throw new Error('Invalid format');
+          const existing = new Set(vault.links.map((l) => l.normalizedUrl));
+          let importedCount = 0;
+          for (const item of parsed.links) {
+            const norm = item.normalizedUrl || normalizeUrl(item.url || '');
+            if (norm && !existing.has(norm)) {
+              vault.links.push({ ...item, normalizedUrl: norm });
+              existing.add(norm);
+              importedCount++;
+            }
+          }
+          vault.history.unshift({
+            id: 'log-imp-' + Date.now(),
+            type: 'IMPORT',
+            message: `Imported ${importedCount} unique link(s) from JSON backup.`,
+            timestamp: new Date().toISOString()
+          });
+          saveVault();
+          renderAll();
+          playSfx('publish');
+          showToast(`Imported ${importedCount} unique link(s)!`, '✅');
+        } catch {
+          playSfx('error');
+          showToast('Invalid JSON backup file.', '⚠️');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function clearSampleLinks() {
+      const before = vault.links.length;
+      vault.links = vault.links.filter((l) => !l.isSample);
+      const removed = before - vault.links.length;
+      if (removed > 0) {
+        vault.history.unshift({
+          id: 'log-clr-' + Date.now(),
+          type: 'SYSTEM',
+          message: `Cleared ${removed} starter sample link(s). Your personal links remain untouched.`,
+          timestamp: new Date().toISOString()
+        });
+        saveVault();
+        renderAll();
+        playSfx('click');
+        showToast(`Cleared ${removed} sample link(s).`, '🧹');
+      } else {
+        showToast('Walang sample links na natitira.', 'ℹ️');
+      }
+    }
+
+    function pasteFromClipboard() {
+      if (navigator.clipboard && navigator.clipboard.readText) {
+        navigator.clipboard.readText()
+          .then((txt) => {
+            const el = document.getElementById('linkInput');
+            el.value = (el.value ? el.value + '\n' : '') + txt;
+            playSfx('click');
+          })
+          .catch(() => showToast('Use Ctrl+V to paste directly into the box.', 'ℹ️'));
+      } else {
+        showToast('Use Ctrl+V to paste directly into the box.', 'ℹ️');
+      }
+    }
+
+    function clearInput() {
+      document.getElementById('linkInput').value = '';
+      playSfx('click');
+    }
+
+    function copyLinkUrl(url) {
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      playSfx('click');
+      showToast('URL copied to clipboard!', '📋');
+    }
+
+    function openDuplicateModal(dups) {
+      const modal = document.getElementById('duplicateModal');
+      const listEl = document.getElementById('duplicateUrlsList');
+      listEl.innerHTML = dups.map((d) => `<div>• ${escapeHtml(d)}</div>`).join('');
+      modal.classList.remove('hidden');
+    }
+
+    function closeDuplicateModal() {
+      document.getElementById('duplicateModal').classList.add('hidden');
+      playSfx('click');
+    }
+
+    let toastTimer = null;
+    function showToast(text, icon = '✨') {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastText').textContent = text;
+      document.getElementById('toastIcon').textContent = icon;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => banner.classList.add('hidden'), 3400);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Boot application
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
